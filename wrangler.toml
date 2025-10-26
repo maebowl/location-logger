@@ -3,9 +3,7 @@ main = "src/worker.js"
 compatibility_date = "2024-11-01"
 
 routes = [
-  { pattern = "location-logger.mabelwallin.com/ingest", custom_domain = true },
-  { pattern = "location-logger.mabelwallin.com/export.csv", custom_domain = true },
-  { pattern = "location-logger.mabelwallin.com/health", custom_domain = true },
+  { pattern = "location-logger.mabelwallin.com", custom_domain = true }
 ]
 
 [[d1_databases]]
