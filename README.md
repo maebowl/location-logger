@@ -53,6 +53,25 @@ Returns a CSV download of all stored locations.
 4. Select the shortcut you created above
 5. Toggle off **Ask Before Running**
 
+## Scriptable Setup
+
+[Scriptable](https://apps.apple.com/app/scriptable/id1405459188) is an iOS app that runs JavaScript automations and can access device location.
+
+1. Install **Scriptable** from the App Store
+2. Open Scriptable, tap **+** to create a new script
+3. Copy the contents of [`scriptable/location-logger.js`](scriptable/location-logger.js) into the editor
+4. Edit the `PERSON` constant at the top to your name
+5. Tap **Run** (play button) to log your current location
+
+### Running from Shortcuts
+
+Scriptable scripts can be triggered from Apple Shortcuts, which allows scheduling:
+
+1. In the **Shortcuts** app, create a new shortcut
+2. Add a **Run Script** action (from the Scriptable section)
+3. Select **location-logger** as the script
+4. Use the **Automation** tab to schedule it (see [Running on a schedule](#running-on-a-schedule) above)
+
 ## Setup
 
 ```sh
