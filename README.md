@@ -30,6 +30,29 @@ A Cloudflare Worker that receives location data from Apple Shortcuts and stores 
 
 Returns a CSV download of all stored locations.
 
+## Apple Shortcut Setup
+
+1. Open the **Shortcuts** app and create a new shortcut
+2. Add a **Get Current Location** action
+3. Add a **Get Contents of URL** action and configure it:
+   - **URL:** `https://location-logger.mabelwallin.com/ingest`
+   - **Method:** POST
+   - **Headers:** add `Content-Type` = `application/json`
+   - **Request Body:** JSON with the following fields:
+     | Key | Value |
+     |---|---|
+     | `person` | Your name (e.g. `mabel`) |
+     | `lat` | Select the location variable from step 1, tap it, and pick **Latitude** |
+     | `lon` | Select the location variable from step 1, tap it, and pick **Longitude** |
+
+### Running on a schedule
+
+1. Go to the **Automation** tab in Shortcuts
+2. Tap **+** and choose **Time of Day**
+3. Set your desired interval (e.g. every hour)
+4. Select the shortcut you created above
+5. Toggle off **Ask Before Running**
+
 ## Setup
 
 ```sh
