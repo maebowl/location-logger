@@ -11,6 +11,5 @@ binding = "LOC_DB"                         # <— change from DB to LOC_DB
 database_name = "locations-db"
 database_id = "5847762a-e4a4-472b-9a5f-a2e90a641db8"
 
-[vars]
-EXPORT_TOKEN = "set-a-strong-token"        # optional, for CSV protection
+# EXPORT_TOKEN is set via `wrangler secret put EXPORT_TOKEN`
 

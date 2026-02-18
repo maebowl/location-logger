@@ -30,6 +30,9 @@ export default {
     }
 
     if (req.method === "GET" && url.pathname === "/export.csv") {
+      if (url.searchParams.get("token") !== env.EXPORT_TOKEN) {
+        return new Response("Unauthorized", { status: 401, headers: cors });
+      }
       const rows = await env.LOC_DB.prepare(
         `SELECT id, person, timestamp, lat, lon, accuracy, ip
          FROM locations ORDER BY timestamp DESC`
